@@ -66,7 +66,7 @@ Post link phone-க்கு வரும் → Whop-ல 30 நிமிஷத�
 PowerShell-ல:
 ```
 cd autoclip
-py -3.12 autoclip.py --check
+py -3.14 autoclip.py --check
 ```
 **"ALL GOOD"** வந்தா ready ✅
 

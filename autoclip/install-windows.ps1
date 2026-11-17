@@ -3,7 +3,7 @@ $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue"
 Set-Location $PSScriptRoot
 Write-Host "1/5 Installing tools (Python, ffmpeg, yt-dlp, Node.js, Git)..." -ForegroundColor Cyan
-winget install -e --id Python.Python.3.12 --accept-source-agreements --accept-package-agreements
+winget install -e --id Python.Python.3.14 --accept-source-agreements --accept-package-agreements
 winget install -e --id Gyan.FFmpeg --accept-source-agreements --accept-package-agreements
 winget install -e --id yt-dlp.yt-dlp --accept-source-agreements --accept-package-agreements
 winget install -e --id OpenJS.NodeJS.LTS --accept-source-agreements --accept-package-agreements
@@ -14,7 +14,7 @@ Write-Host "2/5 Installing Claude Code..." -ForegroundColor Cyan
 if (-not (Get-Command claude -ErrorAction SilentlyContinue)) { irm https://claude.ai/install.ps1 | iex }
 
 Write-Host "3/5 Python packages for the clipping skill..." -ForegroundColor Cyan
-py -3.12 -m pip install --upgrade pip faster-whisper opencv-python pillow numpy
+py -3.14 -m pip install --upgrade pip faster-whisper opencv-python pillow numpy
 
 Write-Host "4/5 Creating config.json with private phone topics..." -ForegroundColor Cyan
 if (-not (Test-Path config.json)) {

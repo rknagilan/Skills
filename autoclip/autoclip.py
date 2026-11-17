@@ -44,7 +44,8 @@ def log(msg):
 
 def load_json(p, default=None):
     try:
-        return json.loads(Path(p).read_text(encoding="utf-8"))
+        # utf-8-sig: PowerShell 5.1 writes JSON with a BOM
+        return json.loads(Path(p).read_text(encoding="utf-8-sig"))
     except (OSError, ValueError):
         return default
 

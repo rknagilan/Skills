@@ -9,29 +9,41 @@ GTA 6 releases Nov 19. The user wants: when chosen streamers go live, automatica
 vertical clips and post them to the user's Instagram, with only one phone tap to approve.
 Legal route: Whop / Content Rewards clipping campaigns (streamers pay per view, #ad disclosure required).
 
-## Already done
-- Repo cloned at `C:\Users\rknag\AutoClip` (branch `ccr-21cbc605-g8n41d`).
-- 95 skills installed in `C:\Users\rknag\.claude\skills` (ig-reel, montclipper, vodkit,
-  shorts-clipper, video-to-shorts-skill, ai-clipping-skill, social-publish, upload-post, twitch-clips, ...).
-- Docker Desktop present. Python 3.14 at `C:\Users\rknag\AppData\Local\Python\pythoncore-3.14-64\python.exe`
-  (3.15 also installed; avoid it for ML packages). Codex CLI installed and logged in with ChatGPT.
-- SupoClip cloned to `C:\Users\rknag\ClippingApps\supoclip` (needs .env keys, not started).
-- Cutawan installed but buggy: fixed `av==16.0.1` in its venv; then hit missing `cublas64_12.dll`
-  (NVIDIA GPU, no CUDA libs). User set `CUDA_VISIBLE_DEVICES=-1` (User env) to force CPU; untested.
-  **The user is frustrated with Cutawan. Drop it unless they ask.**
-- Clips Kitty: download page opened; install status unknown.
+## Repo location
+The repo now lives at **`G:\Autoclip`** (branch `ccr-21cbc605-g8n41d`). The old
+`C:\Users\rknag\AutoClip` copy was deleted on Nov 18 at the user's request. Work only in G:\Autoclip.
 
-## Next steps (one at a time, do them yourself)
-1. Install/verify tools: ffmpeg, yt-dlp (winget), check `py -3.14`.
-2. Test clipping with a skill (montclipper or shorts-clipper) on a short GTA YouTube video the user gives;
-   produce 2 vertical 9:16 clips with captions. Fix errors yourself.
-3. Set up AutoClip (`autoclip\GUIDE-TAMIL.md`): run `autoclip\install-windows.ps1`, ntfy topic on phone,
-   fill `autoclip\config.json` + `autoclip\streamers.json`, `py -3.14 autoclip\autoclip.py --check`,
-   then `autoclip\register-autostart.ps1`. Note: autoclip.py's live recording / ntfy / posting
-   were never tested on a real stream; test with a live channel before Nov 19.
-4. Things only the user can do: join Whop/Content Rewards GTA campaigns (paste brief into
-   `autoclip\campaigns\*\brief.txt`), connect Instagram (Creator account) to WoopSocial, install ntfy app.
+## Done (as of Nov 18)
+- Tools: ffmpeg 9.0.2 and yt-dlp installed via winget (open a new shell or refresh PATH from
+  Machine+User). Python 3.14 (`py -3.14`) has faster-whisper, opencv, pillow, numpy.
+- Claude Code CLI at `C:\Users\rknag\.local\bin\claude.exe` (not on PATH; config.json points to it).
+  Logged in, but **the sign-in expires Nov 23–26**: before then run `claude setup-token` (or
+  `claude auth login`) so unattended AutoClip runs keep working.
+- shorts-clipper skill works on Windows: venv at `%USERPROFILE%\.shorts-clipper\venv`
+  (`Scripts\python.exe`). Fixed a Windows `C:` colon bug in its ffmpeg fontsdir
+  (`scripts/render.py` `_filter_path`, `scripts/thumbs.py`). Set `CUDA_VISIBLE_DEVICES=-1`
+  when transcribing (no cuBLAS on this PC).
+- Test clips: 2 vertical 9:16 clips with captions in `G:\Autoclip\test-clips\gta5_gameplay-shorts`
+  (from someone else's YouTube video, test only, never post). `test-clips/` is git-ignored.
+- AutoClip: scripts switched from `py -3.12` to `py -3.14`; `autoclip.py` now reads JSON with
+  `utf-8-sig` (PowerShell writes a BOM). `config.json` created: ntfy topic
+  `autoclip-inpwyarzukco21h5` (reply topic `...-reply`), instagram_handle `@net_vigil.255.0`.
+  The user subscribed in the ntfy phone app; a test notification arrived and the Approve tap
+  reached the PC (autoclip.read_replies read it). `autoclip.py --check` prints ALL GOOD,
+  but no streamer is enabled yet.
+
+## Next steps (one at a time)
+1. User joins a Whop / Content Rewards GTA clipping campaign and pastes the brief in chat.
+   Put it in `autoclip\campaigns\streamer1\brief.txt`, fill `autoclip\streamers.json`
+   (channel, platform, credit_handle, campaign_name, enabled=true), rerun `--check`.
+2. User: Instagram → Professional (Creator) account, sign up at WoopSocial, connect Instagram.
+   Then connect WoopSocial for the ai-clipping-skill.
+3. Test autoclip.py against a channel that is live right now (recording, chunk cut, Claude clip,
+   phone approval). Posting through WoopSocial was never tested.
+4. Run `autoclip\register-autostart.ps1` (scheduled task at logon, sleep off on AC).
+5. Before Nov 23: `claude setup-token` for unattended runs.
 
 ## Rules
 - Never post without the user's approval; keep #ad on campaign clips; credit streamers.
 - Don't post clips of streamers without a campaign or permission.
+- Cutawan: user is frustrated with it. Drop it unless they ask.
