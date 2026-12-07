@@ -5,6 +5,7 @@ command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install
 pip install -q playwright edge-tts numpy
 python -m playwright install --with-deps chromium || python -m playwright install chromium
 [ -f /root/.ccr/ca-bundle.crt ] && export SSL_CERT_FILE=/root/.ccr/ca-bundle.crt REQUESTS_CA_BUNDLE=/root/.ccr/ca-bundle.crt
+if [ -n "$WOOPSOCIAL_API_KEY" ]; then python3 -c "import os;k=os.environ['WOOPSOCIAL_API_KEY'];print('key check (value not shown): length=%d quotes=%s spaces=%s bearer_prefix=%s name_prefix=%s'%(len(k),any(c in k for c in '\"\'\''),any(c.isspace() for c in k),k.lower().startswith('bearer'),k.startswith('WOOPSOCIAL')))"; fi
 [ -n "$WOOPSOCIAL_API_KEY" ] && curl -s -o /dev/null -w "woopsocial auth: %{http_code}
 " https://api.woopsocial.com/v1/me -H "Authorization: Bearer $WOOPSOCIAL_API_KEY" || echo "WOOPSOCIAL_API_KEY missing"
 echo SETUP_OK
