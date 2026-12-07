@@ -1,0 +1,7 @@
+*.mp4
+_build.html
+_chk*.jpg
+_m*.jpg
+ms/
+*.mp3
+mix.wav

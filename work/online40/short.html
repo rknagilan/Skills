@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<script src="lib/gsap.min.js"></script><script src="lib/CustomEase.min.js"></script><script src="lib/CustomWiggle.min.js"></script>
+<script src="lib/CustomBounce.min.js"></script><script src="lib/DrawSVGPlugin.min.js"></script><script src="lib/ScrambleTextPlugin.min.js"></script>
+<script src="fxd.js"></script><script src="host.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#050506;font-family:"Segoe UI Variable Display","Segoe UI",Arial,sans-serif;color:#fff}
+#bg{position:absolute;inset:0;background:radial-gradient(1000px 800px at 50% 32%,#1d1d22 0,transparent 70%),#050506}
+#vig{position:absolute;inset:0;z-index:22;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.75))}
+#glow{position:absolute;width:900px;height:900px;left:90px;top:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,210,63,.22),transparent 65%);mix-blend-mode:screen;opacity:0;z-index:4}
+#grid{display:none;position:absolute;inset:0;background-image:linear-gradient(rgba(61,139,255,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(61,139,255,.07) 2px,transparent 2px);background-size:90px 90px}
+#c3d{display:none;position:absolute;left:0;top:1160px;width:1080px;height:760px}
+#fade{display:none;position:absolute;left:0;right:0;top:1150px;height:140px;background:linear-gradient(#060d1f,rgba(6,13,31,0));z-index:2}
+#fxc{position:absolute;inset:0;z-index:12;image-rendering:pixelated;pointer-events:none}
+.abs{position:absolute}
+#stage{position:absolute;left:60px;top:250px;width:960px;height:820px;perspective:1600px;z-index:5}
+.card{position:absolute;left:0;top:0;width:960px;visibility:hidden;transform-style:preserve-3d}
+.shot{border-radius:26px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 0 3px rgba(255,255,255,.12)}
+.bro{background:#0e0e11;border-radius:22px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 0 3px rgba(255,255,255,.12)}
+.bar{height:62px;background:#1c1c21;display:flex;align-items:center;gap:12px;padding:0 22px}
+.dot{width:16px;height:16px;border-radius:50%}
+.url{flex:1;margin-left:14px;height:38px;border-radius:19px;background:#0e0e11;color:#a9a9b3;font:600 22px Consolas,monospace;display:flex;align-items:center;padding:0 20px;white-space:nowrap;overflow:hidden}
+.vp{position:relative;overflow:hidden}
+.vp img{display:block;transform-origin:0 0}
+.lbl{font-weight:900}
+.mono{font-family:Consolas,monospace}
+.chip{display:inline-flex;align-items:center;gap:12px;padding:16px 32px;border-radius:44px;font-size:40px;font-weight:900;white-space:nowrap;box-shadow:0 10px 0 rgba(0,0,0,.3)}
+.stamp{position:absolute;border:12px solid currentColor;border-radius:22px;padding:6px 30px;font-weight:900;letter-spacing:2px;background:rgba(5,5,6,.6);white-space:nowrap}
+#strap{position:absolute;left:40px;top:96px;height:78px;display:flex;z-index:20;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+#strap .tab{background:#ff2d55;padding:0 26px;display:flex;align-items:center;font:900 32px "Segoe UI";letter-spacing:2px}
+#strap .txt{background:#fff;color:#0b0b0d;padding:0 30px;display:flex;align-items:center;font:900 34px "Segoe UI";white-space:nowrap;overflow:hidden}
+#prog{position:absolute;left:0;top:0;height:10px;width:0;background:#ffd23f;z-index:21}
+@font-face{font-family:Anton;src:url(fonts/Anton-Regular.ttf)}
+#cap{position:absolute;left:40px;right:40px;top:1095px;text-align:center;font-family:Anton,Impact,sans-serif;font-size:96px;font-weight:400;text-transform:uppercase;letter-spacing:1px;line-height:1.05;z-index:15;
+ -webkit-text-stroke:10px #000;paint-order:stroke fill;text-shadow:0 8px 0 rgba(0,0,0,.55)}
+#cap span{display:inline-block;margin:0 10px;white-space:nowrap;transform-origin:50% 100%}
+#cap span.k{color:#4ADE80}#cap span.a{color:#FFE11A}
+#src{position:absolute;left:40px;right:40px;bottom:46px;text-align:center;font:600 24px Consolas,monospace;color:rgba(200,200,210,.55);z-index:20}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:25;pointer-events:none}
+.wp{position:absolute;top:-300px;width:1500px;height:2600px;transform:skewX(-14deg);z-index:24;left:-1700px}
+.gauge{position:absolute;right:-20px;top:430px;width:440px;padding:24px 20px 20px;border-radius:30px;background:rgba(16,16,19,.95);box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 0 3px rgba(157,255,106,.35);text-align:center}
+</style></head><body>
+<div id="bg"></div><div id="grid"></div><div id="glow"></div>
+<canvas id="c3d" width="1080" height="760"></canvas><div id="fade"></div>
+<div id="prog"></div>
+<div id="strap"><div class="tab">BREAKING</div><div class="txt" id="strapT">GTA 6 · PC PORT NEWS</div></div>
+
+<div id="stage">
+ <div class="card" id="k_hook">
+  <div class="shot" style="border:16px solid #1c1c21;border-radius:30px;background:#000">
+   <div class="vp" style="height:540px"><img id="h_img" src="web/g_launch-trailer.jpg" style="height:540px;width:auto;margin-left:-80px">
+    <div class="abs mono lbl" id="h_fps" style="left:22px;top:18px;font-size:46px;color:#9dff6a;background:rgba(0,0,0,.6);padding:4px 14px;border-radius:10px">PRICE: $0</div>
+    <div class="abs mono" style="right:22px;top:24px;font-size:24px;color:#fff;background:rgba(0,0,0,.6);padding:6px 14px;border-radius:10px">ONLINE · rumor</div></div></div>
+  <div style="margin:0 auto;width:150px;height:70px;background:#1c1c21"></div><div style="margin:0 auto;width:360px;height:24px;border-radius:12px;background:#1c1c21"></div>
+  <div class="stamp" id="h_q" style="right:-10px;top:440px;color:#ffd23f;font-size:110px;transform:rotate(-8deg)">$40?!</div>
+ </div>
+ <div class="card" id="k_who">
+  <div class="bro"><div class="bar"><i class="dot" style="background:#ff5f57"></i><i class="dot" style="background:#febc2e"></i><i class="dot" style="background:#28c840"></i><div class="url">🔒 en.3dmgame.com/news/12745</div></div>
+   <div class="vp" style="height:640px"><img id="w_img" src="web/dm3.jpg" style="width:1400px;margin-left:-300px;margin-top:-70px">
+    <svg class="abs" style="left:0;top:0" width="960" height="640"><rect id="w_box" x="8" y="30" width="540" height="135" rx="12" fill="none" stroke="#ffd23f" stroke-width="8"/></svg></div></div>
+  <div class="abs" id="w_chip" style="left:30px;top:740px"><span class="chip" style="background:#ff2d55">LEAKED LIST</span></div>
+  <div class="abs" id="w_up" style="right:10px;top:600px"><span class="chip" style="background:#9dff6a;color:#0b0b0d;font-size:52px">SOLD ALONE</span></div>
+ </div>
+ <div class="card" id="k_big">
+  <div class="bro" id="b_bro"><div class="bar"><i class="dot" style="background:#ff5f57"></i><i class="dot" style="background:#febc2e"></i><i class="dot" style="background:#28c840"></i><div class="url">🔒 playstationinfo.de/en/2026/12/07/gta-6-online…</div></div>
+   <div class="vp" style="height:560px"><img src="web/psinfo.jpg" style="width:960px;margin-top:-120px"></div></div>
+  <div class="shot abs" id="s_card" style="left:0;top:0;width:960px;height:622px;background:#fff"><div class="lbl" style="font-size:120px;line-height:1.05;text-align:center;margin-top:150px;color:#0b0b0d">PRIVATE<br>LOBBIES<br><span style="color:#ff3b5c">✗ NO</span></div>
+   <div class="abs lbl" style="left:30px;top:24px;font-size:46px;color:#0b0b0d">HEISTS ✓ <span style="font-size:28px;color:#667">(reported)</span></div></div>
+  <div class="gauge" id="gauge">
+   <svg width="400" height="230" viewBox="0 0 400 230"><path d="M40 200 A160 160 0 0 1 360 200" stroke="#2a2a31" stroke-width="34" fill="none" stroke-linecap="round"/>
+    <path id="g_arc" d="M40 200 A160 160 0 0 1 360 200" stroke="#9dff6a" stroke-width="34" fill="none" stroke-linecap="round"/>
+    <g id="g_ndl"><path d="M200 200 L200 62" stroke="#fff" stroke-width="10" stroke-linecap="round"/><circle cx="200" cy="200" r="18" fill="#fff"/></g></svg>
+   <div class="lbl mono" style="font-size:110px;line-height:1;margin-top:-20px" id="g_num">0</div><div class="lbl" style="font-size:30px;color:#a9a9b3" id="g_lbl">USD · ONLINE ONLY</div></div>
+  <div class="abs" id="b_rt" style="left:20px;top:680px"><span class="chip" style="background:#76b900;color:#0b0b0d">$39.99 ✓</span></div>
+  <div class="stamp" id="b_oof" style="left:30px;top:640px;color:#ff3b5c;font-size:120px;transform:rotate(-10deg)">OOF</div>
+ </div>
+ <div class="card" id="k_crash">
+  <div class="shot" id="c_shot" style="height:600px;position:relative;background:#000">
+   <img id="c_img" src="web/g_an-extended-look.jpg" style="height:600px;margin-left:-120px">
+   <img id="c_r" src="web/g_an-extended-look.jpg" style="position:absolute;left:0;top:0;height:600px;margin-left:-120px;mix-blend-mode:screen;filter:sepia(1) saturate(8) hue-rotate(-50deg);opacity:0">
+   <div class="abs" id="c_dlg" style="left:150px;top:150px;width:660px;background:#f0f0f0;color:#111;border:2px solid #777;box-shadow:0 30px 60px rgba(0,0,0,.6)">
+    <div style="background:#fff;padding:14px 20px;font:600 26px 'Segoe UI'">GTA 6 Online</div>
+    <div style="display:flex;gap:24px;padding:30px 28px;align-items:center"><svg width="80" height="80"><circle cx="40" cy="40" r="38" fill="#e81123"/><path d="M26 26 L54 54 M54 26 L26 54" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg>
+     <div style="font:500 32px 'Segoe UI'">Casino: not found at launch</div></div>
+    <div style="display:flex;justify-content:flex-end;gap:16px;padding:0 24px 24px"><div style="border:2px solid #0067c0;padding:10px 40px;font:500 26px 'Segoe UI'">Close</div></div></div></div>
+  <div class="abs" id="c_cnt" style="right:10px;top:650px"><span class="chip" style="background:#ff3b5c">casino: <span id="c_n" class="mono">0</span></span></div>
+ </div>
+ <div class="card" id="k_legal">
+  <div class="shot" id="l_box" style="width:960px;height:300px;background:linear-gradient(135deg,#0f2a12,#071a09);display:flex;align-items:center;gap:40px;padding:0 50px">
+   <svg width="170" height="170" viewBox="0 0 24 24"><path fill="#9dff6a" d="M12 1a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1V6a5 5 0 0 0-5-5zm-3 5a3 3 0 0 1 6 0v3H9z"/></svg>
+   <div><div class="mono" style="font-size:30px;color:#9dff6a">SOURCE OF THE LIST</div><div class="lbl" style="font-size:76px;line-height:1">Anonymous<br>X post</div></div></div>
+  <div class="stamp" id="l_stamp" style="left:470px;top:190px;color:#ff3b5c;font-size:84px;transform:rotate(-12deg)">UNVERIFIED</div>
+  <div class="bro abs" id="l_gh" style="left:0;top:340px;width:960px"><div class="bar"><i class="dot" style="background:#ff5f57"></i><i class="dot" style="background:#febc2e"></i><i class="dot" style="background:#28c840"></i><div class="url">🔒 gta6.house/news/gta-6-online-leak-price-features</div></div>
+   <div class="vp" style="height:420px"><img id="l_img" src="web/house.jpg" style="width:960px"></div></div>
+  <div class="abs" id="l_repos" style="left:0;top:380px;width:960px;height:420px"></div>
+  <div class="abs" id="l_cnt" style="right:20px;top:720px"><span class="chip" style="background:#ff3b5c;font-size:50px">Rockstar: <span id="l_n" class="mono">no comment</span></span></div>
+ </div>
+ <div class="card" id="k_real">
+  <div class="bro" id="r_bro"><div class="bar"><i class="dot" style="background:#ff5f57"></i><i class="dot" style="background:#febc2e"></i><i class="dot" style="background:#28c840"></i><div class="url">🔒 tldrdailynews.com · GTA 6 Online</div></div>
+   <div class="vp" style="height:326px;background:#fff"><img src="web/tldr.jpg" style="width:960px">
+    <svg class="abs" style="left:0;top:0" width="960" height="326"><path id="r_ul" d="M30 238 L600 238" stroke="#ffd23f" stroke-width="12" stroke-linecap="round" opacity=".85"/></svg></div></div>
+  <div class="shot abs" id="r_card" style="left:120px;top:400px;width:720px;padding:34px 44px;background:#141418">
+   <div style="display:flex;justify-content:space-between;align-items:center"><div class="mono" style="font-size:30px;color:#a9a9b3">GTA 6 · ONLINE</div><div class="lbl" id="r_yes" style="font-size:52px;color:#9dff6a">rumor</div></div>
+   <div style="height:3px;background:#2a2a31;margin:24px 0"></div>
+   <div style="display:flex;justify-content:space-between;align-items:center"><div class="mono" style="font-size:30px;color:#a9a9b3">LAUNCH</div><div class="lbl mono" id="r_date" style="font-size:64px;color:#ffd23f">MAY 2027</div></div></div>
+ </div>
+ <div class="card" id="k_follow">
+  <div class="shot" id="fo_shot" style="height:560px;position:relative"><img src="web/g_screenshotsDesktop.jpg" style="height:560px;margin-left:-60px;filter:brightness(.55)">
+   <div class="abs lbl" style="left:0;right:0;top:110px;text-align:center;font-size:64px">GTA 6 Online:<br><span style="color:#ffd23f">when it's REAL</span></div>
+   <div class="abs lbl" id="fo_btn" style="left:250px;top:360px;width:460px;padding:26px 0;text-align:center;border-radius:60px;background:#ff2d55;font-size:62px;box-shadow:0 16px 0 #a81f3a">Follow</div>
+   <svg class="abs" id="fo_cur" width="70" height="90" viewBox="0 0 24 30" style="left:760px;top:520px"><path d="M2 2 L2 24 L8 18 L12 28 L16 26 L12 16 L20 16 Z" fill="#fff" stroke="#000" stroke-width="1.5"/></svg></div>
+ </div>
+</div>
+
+<canvas id="fxc" width="1080" height="1920"></canvas>
+<div id="cap"></div>
+<div id="src">sources: gta6.house · playstationinfo.de · 3dmgame · tldrdailynews (unverified leak)</div>
+<div class="wp" id="wpA" style="background:#ffd23f"></div><div class="wp" id="wpB" style="background:#ff2d55"></div><div class="wp" id="wpC" style="background:#060d1f"></div>
+<div id="host" style="position:absolute;left:0;top:0;width:520px;height:633px;z-index:14"></div><div id="vig"></div><div id="flash"></div>
+
+<script>
+gsap.registerPlugin(CustomEase,CustomWiggle,CustomBounce,DrawSVGPlugin,ScrambleTextPlugin);
+CustomWiggle.create('wig',{wiggles:7,type:'easeOut'});CustomWiggle.create('shake',{wiggles:14,type:'uniform'});
+const TIM=__TIMING__;
+const W=(k,i)=>TIM.find(s=>s.key==k).words[i].t;
+const ORDER=TIM.map(s=>s.key);const S={};TIM.forEach((s,i)=>S[s.key]=i==0?0:s.words[0].t-.12);
+const END=TIM[TIM.length-1].words.slice(-1)[0].t+1.4;
+const NX=k=>{const i=ORDER.indexOf(k);return i<ORDER.length-1?S[ORDER[i+1]]:END};
+const KEY=new Set(["forty","dollars?!","$39.99","leaked","own.","no","No.","Oof.","casino","Brutal.","unverified","none","May 2027.","nothing.","PC...","50","FPS?!","CNF","LARP","huge","upgrade.","5080,","ray","tracing!","3070","23.","Oof.","crashes.","lot.","leaked","illegal.","Take-Two","thousands.","coming.","no","date.","Follow,","real."]);
+const TXT={hook:"Wait. GTA 6 Online might cost forty dollars by itself?!",who:"A leaked list says Online will also be sold on its own.",big:"Reportedly $39.99, even if you skip the story entirely.",
+ small:"Heists, yes. Private lobbies? No. Oof.",crash:"And no casino at launch either. Brutal.",legal:"But this list is unverified. Rockstar confirmed none of it.",
+ real:"Release? Rumors say May 2027. Rockstar says nothing.",follow:"Follow, and I'll tell you when it's real."};
+
+// Host mascot
+const HS={x:0,ry:0,punch:0,shake:0,spin:0};
+const FACE=[[0,'aha'],[W('hook',6)-.1,'shock'],[S.who,'happy'],[W('who',8),'aha'],[S.big,'aha'],[W('big',1),'happy'],[W('big',2),'aha'],[S.small,'aha'],[W('small',4)-.1,'sad'],[W('small',5)-.1,'ugh'],
+ [S.crash,'aha'],[W('crash',6)-.1,'ugh'],[S.legal,'aha'],[W('legal',4)-.1,'shock'],[W('legal',7),'ugh'],[S.real,'aha'],[W('real',3),'happy'],[W('real',5)-.1,'sad'],[S.follow,'happy']];
+const ARM=[[0,0],[S.who,-75],[S.big,0],[W('big',1),-110],[W('big',2),0],[S.small,0],[S.crash,0],[S.legal,0],[S.real,-75],[W('real',4),0],[S.follow,'wave']];
+const POS={hook:[560,1170],who:[-30,1200],big:[580,1200],small:[580,1200],crash:[280,1210],legal:[-30,1200],real:[580,1200],follow:[280,1230]};
+const HOSTEL=document.getElementById('host');let curFace='';
+const at=(arr,t)=>{let v=arr[0][1];for(const a of arr)if(t>=a[0])v=a[1];return v};
+function hostDraw(t){const f=at(FACE,t);if(f!==curFace){HOSTEL.innerHTML=hostSVG(f,520);curFace=f;}
+ const q=s=>HOSTEL.querySelector(s);
+ const sp=(TIM.some(s=>s.words.some(w=>t>=w.t&&t<w.t+w.d+.05)))&&Math.floor(t*30)%8<4;
+ q('.hwrap').setAttribute('transform',`translate(${HS.shake*Math.sin(t*90)*6},${-8*Math.sin(t*3.2)-HS.punch*14}) rotate(${HS.spin} 0 0) scale(${1+HS.punch*.12})`);
+ q('.hshadow').setAttribute('rx',64-6*Math.sin(t*3.2));
+ const fl=8*Math.sin(t*5);q('.hwl').setAttribute('transform',`rotate(${fl} -14 22)`);q('.hwr').setAttribute('transform',`rotate(${fl} 14 22)`);
+ const bl=(t%3.1)<.12?.1:1;q('.heyes').setAttribute('transform',`translate(0,-56) scale(1,${bl}) translate(0,56)`);
+ q('.hmouth').setAttribute('transform',`translate(0,-20) scale(1,${sp?1.4:1}) translate(0,20)`);
+ let a=at(ARM,t);if(a==='wave')a=-120+25*Math.sin(t*12);q('.harm').setAttribute('transform',`rotate(${a} 62 40)`);}
+// pixelfx sprites
+const FXI={};for(const k in FXD){const im=new Image();im.src=FXD[k].src;FXI[k]=im;}
+const FXC=document.getElementById('fxc').getContext('2d');FXC.imageSmoothingEnabled=false;
+const FXQ=[['cartoon-pow',W('hook',7)+.05,940,330,2.4],['cartoon-pow',W('small',5)-.05,560,1000,2.4],['emp-blast',W('crash',2)-.05,900,860,3.4],['cartoon-pow',W('legal',4)-.05,210,420,2.6],['implosion',W('real',6),540,800,3]];
+function fxAt(name,t0,cx,cy,sc,t){const d=FXD[name];if(!d)return;const i=Math.floor((t-t0)*30);if(i<0||i>=d.f.length)return;const [x,y,w,h]=d.f[i];FXC.drawImage(FXI[name],x,y,w,h,Math.round(cx-w*sc/2),Math.round(cy-h*sc/2),Math.round(w*sc),Math.round(h*sc));}
+
+// repo minions
+{const r=document.getElementById('l_repos');for(let i=0;i<24;i++){const e=document.createElement('div');e.innerHTML=minionSVG(96);e.className='rp';
+ e.style.cssText=`position:absolute;left:${40+(i%6)*150}px;top:${30+Math.floor(i/6)*95}px;width:96px;height:77px;opacity:0`;r.appendChild(e);}}
+
+const tl=gsap.timeline({paused:true});
+const CARD={hook:'#k_hook',who:'#k_who',big:'#k_big',crash:'#k_crash',legal:'#k_legal',real:'#k_real',follow:'#k_follow'};
+ORDER.forEach((k,i)=>{if(k==='small')return;const end=k==='big'?NX('small'):NX(k);tl.set(CARD[k],{autoAlpha:1},S[k]);tl.set(CARD[k],{autoAlpha:0},end);
+ if(i>0){const c=S[k];['#wpA','#wpB','#wpC'].forEach((w,j)=>tl.fromTo(w,{x:0},{x:3500,duration:.5,ease:'power2.inOut',immediateRender:false},c-.3+j*.06));}});
+const STRAP={hook:'GTA 6 ONLINE · $40?!',who:'LEAKED LIST · UNVERIFIED',big:'REPORTEDLY $39.99',small:'NO PRIVATE LOBBIES',crash:'NO CASINO AT LAUNCH',legal:'ROCKSTAR: NO COMMENT',real:'ONLINE DATE · RUMOR',follow:'FOLLOW FOR THE TRUTH'};
+ORDER.forEach(k=>{tl.set('#strapT',{textContent:STRAP[k]},S[k]);tl.fromTo('#strapT',{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:.35,ease:'power2.out',immediateRender:false},S[k]+.05);});
+const punch=(t,a=1)=>{tl.to(HS,{punch:a,duration:.12,ease:'power2.out'},t);tl.to(HS,{punch:0,duration:.6,ease:'power2.inOut'},t+.18);};
+const flash=t=>tl.fromTo('#flash',{opacity:.7},{opacity:0,duration:.25,immediateRender:false},t);
+
+// HOOK
+tl.from('#k_hook',{rotationX:-75,y:-300,transformOrigin:'50% 0%',duration:.8,ease:'bounce.out'},0);
+tl.fromTo('#h_img',{scale:1.0},{scale:1.15,duration:4.5,ease:'none'},0);
+tl.to('#h_fps',{duration:.8,scrambleText:{text:'PRICE: $39.99',chars:'0123456789',speed:.6}},W('hook',6)-.3);
+tl.fromTo('#h_q',{opacity:0,scale:3,rotation:-30},{opacity:1,scale:1,rotation:-8,duration:.3,ease:'power4.out'},W('hook',7)+.05);
+tl.to('#k_hook',{x:18,duration:.5,ease:'wig'},W('hook',7)+.1);punch(W('hook',7)+.05);flash(W('hook',7)+.05);
+tl.to(HS,{ry:.2,duration:.3},W('hook',4));tl.to(HS,{ry:-.35,duration:.4},S.who);
+// WHO
+tl.from('#k_who',{rotationY:65,x:300,opacity:0,transformOrigin:'100% 50%',duration:.6,ease:'power3.out'},S.who+.05);
+tl.fromTo('#w_box',{drawSVG:'0%'},{drawSVG:'100%',duration:.5,ease:'power2.out'},W('who',1)-.2);
+tl.to('#w_box',{attr:{y:255,height:215,width:480},duration:1.0,ease:'power2.inOut'},W('who',5));
+tl.fromTo('#w_chip',{opacity:0,y:60},{opacity:1,y:0,duration:.35,ease:'back.out(2)'},W('who',1));
+tl.fromTo('#w_up',{opacity:0,scale:.2,rotation:-20},{opacity:1,scale:1,rotation:-6,duration:.4,ease:'back.out(2.6)'},W('who',8)-.05);
+// BIG
+tl.from('#b_bro',{rotationY:-60,x:-300,opacity:0,transformOrigin:'0% 50%',duration:.6,ease:'power3.out'},S.big+.05);
+tl.set('#s_card',{autoAlpha:0},S.big);tl.set('#b_oof',{autoAlpha:0},S.big);
+tl.fromTo('#gauge',{opacity:0,y:200,rotation:8},{opacity:1,y:0,rotation:0,duration:.5,ease:'back.out(1.8)'},W('big',0)+.1);
+tl.set('#g_arc',{drawSVG:'0%'},S.big);tl.set('#g_ndl',{rotation:-90,svgOrigin:'200 200'},S.big);
+const G={v:0};const gset=()=>{document.getElementById('g_num').textContent='$'+G.v.toFixed(2)};
+tl.fromTo(G,{v:0},{v:39.99,duration:1.1,ease:'power2.out',onUpdate:gset,immediateRender:false},W('big',1)-.3);
+tl.to('#g_arc',{drawSVG:'0% 100%',duration:1.1,ease:'power2.out'},W('big',1)-.3);
+tl.to('#g_ndl',{rotation:90,svgOrigin:'200 200',duration:1.1,ease:'back.out(2)'},W('big',1)-.3);
+tl.fromTo('#b_rt',{opacity:0,scale:.3},{opacity:1,scale:1,duration:.35,ease:'back.out(2.6)'},W('big',5));
+tl.to(HS,{x:.6,duration:.5},W('big',1));punch(W('big',1)+.7,.7);tl.to(HS,{spin:360,duration:.6,ease:'power2.inOut'},W('big',1)+.6);tl.set(HS,{spin:0},W('big',1)+1.25);
+// SMALL (lobbies card)
+tl.set(['#b_rt','#gauge'],{autoAlpha:0},S.small);
+tl.fromTo('#s_card',{autoAlpha:1,x:1100,rotation:12},{x:0,rotation:-2,duration:.5,ease:'back.out(1.4)',immediateRender:false},S.small+.05);
+tl.to('#s_card',{x:14,duration:.5,ease:'wig'},W('small',4));
+tl.fromTo('#b_oof',{autoAlpha:0,scale:3,rotation:-40},{autoAlpha:1,scale:1,rotation:-10,duration:.3,ease:'power4.out',immediateRender:false},W('small',5)-.05);
+tl.to(HS,{x:1.0,duration:.4},S.small);punch(W('small',5),.8);
+// CASINO
+tl.from('#c_shot',{scale:.5,opacity:0,duration:.35,ease:'back.out(1.6)'},S.crash+.05);
+tl.set('#c_dlg',{autoAlpha:0},S.crash);
+tl.to('#c_r',{opacity:.6,x:24,duration:.05,repeat:9,yoyo:true},W('crash',2)-.35);
+tl.to('#k_crash',{x:30,duration:.6,ease:'shake'},W('crash',2)-.2);
+tl.to('#c_img',{filter:'grayscale(1) brightness(.6)',duration:.1},W('crash',2)+.1);tl.set('#c_r',{opacity:0},W('crash',2)+.15);
+tl.fromTo('#c_dlg',{autoAlpha:0,scale:.6},{autoAlpha:1,scale:1,duration:.2,ease:'back.out(2)',immediateRender:false},W('crash',2)+.1);
+const CN={v:99};tl.fromTo(CN,{v:99},{v:0,duration:1.3,ease:'power2.in',immediateRender:false,onUpdate:()=>{document.getElementById('c_n').textContent=Math.round(CN.v)}},W('crash',3)-.3);
+tl.fromTo('#c_cnt',{opacity:0,scale:.3},{opacity:1,scale:1,duration:.3,ease:'back.out(2.4)'},W('crash',3)-.3);
+tl.to(HS,{shake:1,duration:.05},W('crash',2));tl.to(HS,{shake:0,duration:.4},W('crash',2)+.7);flash(W('crash',2)+.05);
+// LEGAL
+tl.from('#l_box',{y:-500,duration:.6,ease:'bounce.out'},S.legal+.05);
+tl.set(['#l_gh','#l_cnt'],{autoAlpha:0},S.legal);
+tl.fromTo('#l_stamp',{opacity:0,scale:3,rotation:-40},{opacity:1,scale:1,rotation:-12,duration:.3,ease:'power4.out'},W('legal',4)-.05);
+tl.to('#k_legal',{y:16,duration:.4,ease:'wig'},W('legal',4));punch(W('legal',4),.8);
+tl.fromTo('#l_gh',{autoAlpha:1,y:600},{y:0,duration:.5,ease:'power3.out',immediateRender:false},W('legal',5)-.2);
+tl.to('#l_img',{y:-120,duration:2,ease:'none'},W('legal',5)+.2);
+tl.fromTo('#l_cnt',{autoAlpha:0,scale:.4},{autoAlpha:1,scale:1,duration:.3,ease:'back.out(2.4)',immediateRender:false},W('legal',7));
+// REAL
+tl.from('#r_bro',{rotationX:60,y:-200,opacity:0,transformOrigin:'50% 0%',duration:.6,ease:'power3.out'},S.real+.05);
+tl.fromTo('#r_ul',{drawSVG:'0%'},{drawSVG:'100%',duration:.5,ease:'power2.out'},W('real',3)-.1);
+tl.fromTo('#r_card',{opacity:0,y:120},{opacity:1,y:0,duration:.45,ease:'back.out(1.6)'},W('real',2)-.2);
+tl.fromTo('#r_yes',{scale:.3,opacity:0},{scale:1,opacity:1,duration:.3,ease:'back.out(2.6)'},W('real',3));
+tl.to('#r_date',{duration:.6,scrambleText:{text:'??',chars:'0123456789',speed:.8}},W('real',5)-.2);
+tl.to('#r_date',{scale:1.4,color:'#ff3b5c',duration:.2,yoyo:true,repeat:1},W('real',6));
+tl.to(HS,{ry:.25,duration:.3},W('real',4));
+// FOLLOW
+tl.from('#fo_shot',{scale:.6,opacity:0,duration:.5,ease:'back.out(1.6)'},S.follow+.05);
+tl.to('#fo_cur',{x:-260,y:-120,duration:.6,ease:'power2.inOut'},S.follow+.3);
+tl.to('#fo_btn',{scale:.9,duration:.08,yoyo:true,repeat:1},S.follow+.95);
+tl.set('#fo_btn',{textContent:'✓ Following',background:'#2a2a31',boxShadow:'0 16px 0 #101013'},S.follow+1.05);
+tl.to(HS,{x:.7,ry:0,duration:.6},S.follow);
+// host flights between scenes (arc swoop) + acting
+gsap.set('#host',{x:POS.hook[0],y:POS.hook[1]});tl.fromTo('#host',{y:2100},{y:POS.hook[1],duration:.7,ease:'back.out(1.4)'},0);
+ORDER.slice(1).forEach(k=>{const p=POS[k],c=S[k];tl.to('#host',{keyframes:[{y:'-=260',x:(p[0]+540)/2,duration:.28,ease:'power2.out'},{x:p[0],y:p[1],duration:.32,ease:'power2.in'}]},c-.1);});
+tl.to('#host',{scale:1.18,duration:.15,yoyo:true,repeat:1,transformOrigin:'50% 100%'},W('hook',7));
+tl.to('#host',{rotation:-12,duration:.2,yoyo:true,repeat:1,transformOrigin:'50% 100%'},W('small',5));
+tl.to('#host',{y:'+=40',duration:.25,yoyo:true,repeat:1},W('legal',4));
+tl.to('#host',{rotation:8,duration:.5,ease:'wig',transformOrigin:'50% 100%'},W('real',6));
+// payoff glow behind each scene's biggest beat
+[[W('hook',7),0],[W('big',1),0],[W('small',5),0],[W('crash',2),0],[W('legal',4),0],[W('real',6),0]].forEach(b=>tl.fromTo('#glow',{opacity:0,scale:.6},{opacity:1,scale:1.1,duration:.25,yoyo:true,repeat:1,immediateRender:false},b[0]));
+tl.fromTo('#prog',{width:0},{width:1080,duration:END,ease:'none'},0);
+
+// captions
+const CH=[];for(const s of TIM){const toks=TXT[s.key].split(' ');let cur=[];s.words.forEach((w,i)=>{const tk=toks[i]||w.w;cur.push({w:tk,t:w.t});if(cur.length==3||/[.,?!]$/.test(tk)){CH.push(cur);cur=[];}});if(cur.length)CH.push(cur);}
+const cap=document.getElementById('cap');
+function caption(t){let c=null;for(const ch of CH)if(t>=ch[0].t-.05)c=ch;if(!c){cap.innerHTML='';return;}
+ cap.innerHTML=c.map(w=>{const k=Math.min(1,Math.max(0,(t-w.t+.05)/.12));const kk=KEY.has(w.w)||/\d/.test(w.w);const ac=c.indexOf(w)===c.reduce((m,x,i)=>t>=x.t?i:m,-1);
+  return `<span class="${ac?'a':(kk?'k':'')}" style="opacity:${k<=0?0:1};transform:scale(${k<=0?.6:(ac?1.12:1)+.25*(1-k)}) rotate(${kk&&k<1?-4*(1-k):0}deg)">${w.w.replace(/[.,]$/,'')}</span>`}).join(' ');}
+window.DUR=END;
+window.render=function(t){tl.seek(t,false);caption(t);hostDraw(t);FXC.clearRect(0,0,1080,1920);for(const q of FXQ)fxAt(q[0],q[1],q[2],q[3],q[4],t);};
+render(0);
+</script></body></html>
