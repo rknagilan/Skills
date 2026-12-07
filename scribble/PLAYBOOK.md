@@ -52,6 +52,20 @@ Scene ids in TXT, CARD, STRAP, POS and the timeline must match the keys in tts.p
 3. **Don't repeat a topic** already posted. Check `social_account_posts_list` titles from the last 30 days. Prefer a topic big channels haven't covered yet. If there's no fresh GTA 6 news, use a strong evergreen-but-searchable angle tied to the newest fact you can verify.
 4. **Titles:** a question or shock hook + "#Shorts", ≤70 chars. Tags: 6–10 search phrases. Description: 2–3 lines + "Sources: …" + 4–5 hashtags.
 
+## WoopSocial access (MCP or REST)
+If the WoopSocial MCP tools (`media_uploads_create_session`, `posts_create` …) are not available in this session, use the REST API instead:
+- base `https://api.woopsocial.com/v1`, header `Authorization: Bearer $WOOPSOCIAL_API_KEY`. The owner set this as an environment variable. Never print it.
+- the spec is at `https://docs.woopsocial.com/openapi.yaml`. Read it for the exact bodies.
+- The paths mirror the MCP tools:
+  - `POST /media/upload-sessions`
+  - PUT the parts
+  - `POST /media/upload-sessions/{id}/complete`
+  - `POST /posts`, `GET /posts/{postId}`
+  - `GET /social-accounts/{id}/analytics`
+  - `GET /social-account-posts/analytics`
+
+If neither the MCP tools nor `$WOOPSOCIAL_API_KEY` is available, tell the owner in Tamil and post nothing.
+
 ## Preview + approval + posting
 1. Upload each finished mp4 to WoopSocial with `media_uploads_create_session`. Split into `partSizeInBytes` parts with `split -b`, `curl -X PUT --upload-file` each part, then `media_uploads_complete_session`. **This uploads only; it does not post.**
 2. End your turn with one short Tamil message containing, for each video:
