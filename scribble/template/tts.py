@@ -1,4 +1,10 @@
-import asyncio, json, edge_tts
+import os, asyncio, json
+# cloud sandbox: its proxy uses its own CA bundle; point certifi/aiohttp at it so edge-tts can reach speech.platform.bing.com
+_CA = '/root/.ccr/ca-bundle.crt'
+if os.path.exists(_CA):
+    import certifi; certifi.where = lambda: _CA
+    os.environ.setdefault('SSL_CERT_FILE', _CA); os.environ.setdefault('REQUESTS_CA_BUNDLE', _CA)
+import edge_tts
 # scene key -> spoken text (one call so prosody flows)
 SCENES = [
  ("hook",   "Wait. GTA 6 is running on PC... at 50 FPS?!"),
