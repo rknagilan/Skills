@@ -1,0 +1,36 @@
+import asyncio, edge_tts, subprocess, json, pathlib, numpy as np
+D=pathlib.Path(__file__).parent; (D/'lines').mkdir(exist_ok=True)
+V='en-US-GuyNeural'; SR=48000
+# (id, text, gap-before)
+T=[('l1',"Earthlings! Gukesh had a twenty-nine percent chance... to stay world chess champion.",0.5),
+('l2',"Then Sindarov struck. Four days later... four percent.",0.45),
+('l3',"Gukesh won Game Eleven. Back to thirteen!",0.4),
+('l4',"Then came Game Twelve.",0.4),
+('l5',"One point two percent?!",0.5),
+('l6',"I need more coffee.",0.7),
+('l7',"Humans bet over one million dollars on this.",1.3),
+('l8',"Two games left. Gukesh or Sindarov? Tell me, humans.",0.45)]
+async def one(i,txt):
+    for k in range(8):
+        try:
+            await edge_tts.Communicate(txt,V,rate='-8%',pitch='+18Hz').save(str(D/f'lines/{i}.mp3'))
+            if (D/f'lines/{i}.mp3').stat().st_size>2000: break
+        except Exception as e: print('retry',e); await asyncio.sleep(2)
+    af='silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,chorus=0.8:0.9:20:0.15:0.25:2,highpass=f=90'
+    subprocess.run(['ffmpeg','-v','error','-y','-i',str(D/f'lines/{i}.mp3'),'-af',af,'-ar',str(SR),'-ac','1',str(D/f'lines/{i}.wav')])
+    d=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',str(D/f'lines/{i}.wav')]))
+    return dict(id=i,text=txt,dur=round(d,2))
+async def main():
+    out=[]; t=0
+    for i,txt,g in T:
+        o=await one(i,txt); t+=g; o['t']=round(t,2); t+=o['dur']; out.append(o)
+    DUR=t+1.6
+    vo=np.zeros(int(DUR*SR),np.float32)
+    for o in out:
+        r=subprocess.run(['ffmpeg','-v','error','-i',str(D/f"lines/{o['id']}.wav"),'-f','f32le','-'],capture_output=True); a=np.frombuffer(r.stdout,np.float32)
+        s=int(o['t']*SR); vo[s:s+len(a)]+=a[:len(vo)-s]
+    fr=SR//30; n=len(vo)//fr; env=np.sqrt((vo[:n*fr].reshape(n,fr)**2).mean(1)); env=np.clip(env/ (np.percentile(env[env>0],95)+1e-6),0,1)
+    vo.tofile(D/'voice.f32')
+    (D/'lines.json').write_text(json.dumps(dict(lines=out,dur=round(DUR,2),env=[round(float(x),2) for x in env])))
+    print([(o['id'],o['t'],o['dur']) for o in out],'DUR',DUR)
+asyncio.run(main())

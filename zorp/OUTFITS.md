@@ -1,0 +1,26 @@
+# Zorp wardrobe + daily outfit log
+
+Rule: ONE outfit per day. Both of that day's shorts use the same outfit (same `cost` + same `o.hat`/`o.prop`).
+Never repeat the previous day's outfit; avoid repeating any outfit within 7 days.
+Santa cap (`o.hat:'santa'`) + a Christmas tree in the background ONLY on Dec 20, 21, 22 and 25. Never on other days.
+Pick an outfit that fits the day's topic when possible (chess -> chess sweater, money/odds -> trader, cooking fact -> chef).
+
+## Wardrobe (alien.js ZCOST + hats/props)
+- anchor (news-anchor suit + earpiece)  — used for the channel intro
+- chess (oxblood chess sweater)
+- trader (teal jacket + headset)
+- tux (tuxedo, red bow) — pair with hat:'top'
+- cowboy (vest, bandana) — pair with hat:'cowboy'
+- chef (chef jacket) — pair with hat:'chef'
+- hawaii (flower shirt) — pair with hat:'lei'
+
+When the 7 are used up inside a week, ADD a new outfit to `zorp/alien.js` (new ZCOST entry + its body
+accessory branch, built with the explainer-assets order: silhouette, one top-left light, depth cues,
+3-5 accents). Ideas: lab coat + goggles, astronaut suit, detective trench coat + hat, hoodie + headphones,
+sports jersey, pilot jacket, raincoat, varsity jacket, king robe + crown, scientist, DJ, farmer overalls.
+Keep the face, head, eyes and colours of Zorp exactly the same; change only clothes/hat/prop.
+Commit new outfits back to the branch so the wardrobe grows.
+
+## Log (append one line per day: date | outfit | hat/prop | videos)
+2026-12-09 | anchor | - | intro (ZFO_01)
+2026-12-09 | chess | - | Odds Race: Gukesh 29%->1.2% ; Internet Split: Game 11 comments

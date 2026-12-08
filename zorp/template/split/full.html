@@ -1,0 +1,123 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+:root{--bone:#e8dcc4;--brass:#c9a54c;--ox:#b3263b;--teal:#7fa9ad;--rust:#d9743a;--mute:#7d7262}
+body{margin:0;width:1080px;height:1920px;background:#0b0a09;font-family:'Segoe UI',Arial,sans-serif;color:var(--bone);overflow:hidden;position:relative}
+#bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 32%,#141a24 0%,#0a0c11 50%,#050608 80%)}
+#space{position:absolute;inset:0;background-image:radial-gradient(1.6px 1.6px at 12% 8%,#fff9 50%,transparent),radial-gradient(1.2px 1.2px at 78% 5%,#fff8 50%,transparent),radial-gradient(1.4px 1.4px at 90% 22%,#fff7 50%,transparent),radial-gradient(1px 1px at 5% 30%,#fff6 50%,transparent),radial-gradient(1.2px 1.2px at 30% 3%,#fff7 50%,transparent),radial-gradient(1px 1px at 60% 14%,#fff5 50%,transparent),radial-gradient(1.3px 1.3px at 96% 48%,#fff6 50%,transparent),radial-gradient(1px 1px at 3% 55%,#fff5 50%,transparent)}
+#atmo{position:absolute;left:540px;top:620px;width:1100px;height:1100px;margin:-550px 0 0 -550px;border-radius:50%;background:radial-gradient(circle,transparent 37%,#7fb8d655 39.5%,#4f8fb022 44%,transparent 55%)}
+#globe{position:absolute;left:30px;top:110px;width:1020px;height:1020px;border-radius:50%;overflow:hidden;-webkit-mask-image:radial-gradient(circle,#000 41.5%,transparent 42.6%)}
+#globe img{position:absolute;inset:0;width:100%;height:100%;opacity:0;filter:contrast(1.08) saturate(1.12)}
+#mist{position:absolute;left:0;top:0;pointer-events:none}
+#floor{position:absolute;left:0;right:0;top:1500px;height:540px;background:linear-gradient(180deg,#1c1915,#0b0a09);border-top:3px solid #3a3128;box-shadow:0 -30px 60px #000a}
+#floor:before{content:'';position:absolute;left:50%;top:0;width:700px;height:120px;transform:translateX(-50%);background:radial-gradient(ellipse,#e8c98a22,transparent 70%)}
+#cam{position:absolute;inset:0;transform-origin:50% 45%}
+#host{position:absolute;left:50%;top:0;transform-origin:50% 100%}
+#host svg{display:block}
+#desk{position:absolute;left:50%;top:1490px;width:760px;height:140px;transform:translateX(-50%);background:linear-gradient(180deg,#3a2c20,#1d1610);border-top:4px solid #5a4430;border-radius:10px 10px 0 0;box-shadow:0 -10px 40px #0008}
+#desk i{position:absolute;top:96px;width:12px;height:12px;border-radius:50%}
+#desk b{position:absolute;left:50%;top:40px;transform:translateX(-50%);font-size:30px;letter-spacing:8px;color:var(--brass);font-weight:800;white-space:nowrap}
+
+.row{position:absolute;left:40px;width:1000px;height:240px;background:linear-gradient(180deg,#15120fee,#0e0c0aee);border:1px solid #c9a54c44;border-radius:28px;box-shadow:0 24px 60px #000c;opacity:0;box-sizing:border-box;padding:22px 30px}
+.row .nm{display:flex;align-items:center;gap:18px;font-size:40px;font-weight:900}
+.row .ic{width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#0b0a09}
+.row .fr{margin-left:auto;font-size:30px;font-weight:900;padding:4px 16px;border-radius:10px}
+.row .bar{position:relative;height:46px;border-radius:23px;background:#2a2520;margin:16px 0 12px;overflow:hidden}
+.row .bf{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#b3263b,#d24a4a);border-radius:23px}
+.row .bl{position:absolute;left:20px;top:6px;font-size:28px;font-weight:900;color:#fff;white-space:nowrap}
+.row .q{font-size:27px;line-height:1.2;color:#cfc3ab;font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .q b{font-style:normal;color:var(--mute);font-size:22px;margin-left:10px}
+#vs{position:absolute;left:40px;top:200px;width:1000px;height:640px;display:flex;align-items:center;justify-content:center;gap:60px;opacity:0}
+#vs .p{width:300px;height:300px;border-radius:50%;overflow:hidden;border:10px solid}
+#vs .p img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+#vs .m{font-size:110px}
+#vs .lb{position:absolute;top:40px;width:100%;text-align:center;font-size:44px;font-weight:900;letter-spacing:3px}
+#stamp{position:absolute;left:50%;top:640px;font-size:96px;font-weight:900;color:var(--ox);border:10px solid var(--ox);border-radius:18px;padding:6px 34px;white-space:nowrap;opacity:0;letter-spacing:3px;background:#0b0a09cc}
+#ang{position:absolute;left:50%;top:420px;font-size:80px;font-weight:900;white-space:nowrap;opacity:0;text-align:center;line-height:1.1;text-shadow:0 10px 40px #000}
+#ang i{font-style:normal;color:var(--teal)}#ang b{color:#d24a4a}
+#end{position:absolute;left:40px;top:150px;width:1000px;height:760px;opacity:0;background:linear-gradient(180deg,#15120fee,#0e0c0aee);border:1px solid #c9a54c55;border-radius:34px;box-shadow:0 30px 80px #000d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px}
+#end .q{font-size:110px;font-weight:900;line-height:1}#end .q i{font-style:normal;color:var(--brass)}
+#end .ch{display:flex;flex-direction:column;gap:16px;width:720px}
+#end .ch div{font-size:40px;font-weight:800;padding:16px 30px;border-radius:20px;background:#1d1915;border:2px solid #c9a54c44}
+#end .c{font-size:34px;color:var(--bone)}
+#cap{position:absolute;top:1700px;left:60px;width:960px;text-align:center;font-size:56px;font-weight:900;line-height:1.12;text-shadow:0 4px 0 #000,0 0 18px #000}
+#cap em{font-style:normal;color:var(--brass)}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 55%,#000d 100%);pointer-events:none}
+.grain{position:absolute;inset:-50px;opacity:.10;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='2'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>");pointer-events:none}
+#fl{position:absolute;inset:0;background:#b3263b;opacity:0;pointer-events:none;mix-blend-mode:screen}
+.src{position:absolute;bottom:14px;width:100%;text-align:center;font-size:20px;color:#4d463c}
+</style><script src="alien.js"></script></head><body>
+<div id="bg"></div>
+<div id="cam">
+ <div id="space"></div><div id="atmo"></div><div id="globe"><img src="img/epic/e0.jpg"><img src="img/epic/e1.jpg"><img src="img/epic/e2.jpg"><img src="img/epic/e3.jpg"><img src="img/epic/e4.jpg"><img src="img/epic/e5.jpg"><img src="img/epic/e6.jpg"><img src="img/epic/e7.jpg"><img src="img/epic/e8.jpg"><img src="img/epic/e9.jpg"><img src="img/epic/e10.jpg"><img src="img/epic/e11.jpg"><img src="img/epic/e12.jpg"></div>
+ <svg id="mist" width="1080" height="1920"><defs><filter id="mb" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="34"/></filter></defs><g filter="url(#mb)" id="mistg"></g></svg><div id="floor"></div>
+ <div id="vs"><div class="lb">FANS OF BOTH SIDES</div><div class="p" style="border-color:#d9743a"><img src="img/gukesh.jpg"></div><div class="m">🤝</div><div class="p" style="border-color:#7fa9ad"><img src="img/sindarov.jpg"></div></div>
+ <div id="rows"></div>
+ <div id="end"><div class="q">WHO IS <i>RIGHT?</i></div><div class="ch"><div>A · FIDE commentary</div><div>B · ChessBase India</div><div>C · Chess.com</div></div><div class="c">💬 Tell Zorp in the comments</div></div>
+ <div id="host"></div>
+ <div id="desk"><b>ZORP FROM ORBIT</b><i id="dl0" style="left:60px;background:#c9a54c"></i><i id="dl1" style="left:90px;background:#7fa9ad"></i><i id="dl2" style="left:120px;background:#b3263b"></i><i id="dl3" style="right:60px;background:#7fa9ad"></i><i id="dl4" style="right:90px;background:#c9a54c"></i></div>
+</div>
+<div id="stamp">BIASED!</div>
+<div id="ang"><i>EVERYONE</i> IS RIGHT<br><b>EVERYONE</b> IS ANGRY</div>
+<div id="cap"></div>
+<div id="fl"></div>
+<div class="vig"></div><div class="grain" id="grain"></div>
+<div class="src" id="src"></div>
+<script>
+const DATA=__LINES__;
+const LINES=DATA.lines,ENV=DATA.env,DUR=DATA.dur;
+const T=LINES.map(l=>l.t),E=LINES.map(l=>l.t+l.dur);
+const GIM=[...document.querySelectorAll('#globe img')];
+function drawGlobe(t){const per=DUR/12.6,f=t/per,k=Math.min(11,Math.floor(f)),u=f-k,x=Math.max(0,Math.min(1,(u-0.62)/0.38));GIM.forEach((im,i)=>{im.style.opacity=i===k?1:(i===k+1?x:0)});document.getElementById('globe').style.transform=`scale(${1+0.025*Math.sin(t*0.2)})`}
+const MW=[[180,780,260,60,.16,9],[820,860,300,70,.14,-7],[400,1000,380,80,.18,5],[900,1080,320,70,.15,-6],[120,1100,300,60,.14,8],[600,700,240,40,.08,-4]];
+function drawMist(t){let h='';MW.forEach(([x,y,w,hh,op,sp])=>{const xx=((x+t*sp*6)%1400+1400)%1400-160;h+=`<ellipse cx="${xx}" cy="${y+10*Math.sin(t*0.5+x)}" rx="${w}" ry="${hh}" fill="#dfe8ec" opacity="${op}"/>`});document.getElementById('mistg').innerHTML=h}
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),io=u=>u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2,ob=u=>{const c=1.70158;return 1+(c+1)*Math.pow(u-1,3)+c*Math.pow(u-1,2)},oe=u=>1-Math.pow(1-u,3);
+const seg=(t,a,d)=>cl((t-a)/d);
+window.addEventListener('load',()=>{window.render=render;render(0)});
+
+const K={vs:T[1]+0.1,stamp:T[2]+0.9,r0:T[3]+0.2,r1:T[4]+0.2,r2:T[5]+0.2,ang:T[6]-0.1,fas:T[7]-0.1,end:T[8]-0.1};
+const R=[{name:'FIDE',ic:'F',c:'#7fa9ad',b:14,n:18,fr:'FOR SINDAROV',q:'"There is a subtle biasness in their commentary... towards Sindarov."',m:'♥ 37',t:K.r0},
+ {name:'ChessBase India',ic:'CB',c:'#d9743a',b:4,n:7,fr:'FOR GUKESH',q:'"I understand this is an Indian channel but the bias commentary is kinda disturbing."',m:'♥ 1',t:K.r1},
+ {name:'Chess.com',ic:'C',c:'#c9a54c',b:1,n:3,fr:'',q:'"Very unbiased commentary by both the hosts..."',m:'♥ 22',t:K.r2}];
+const rows=document.getElementById('rows');
+R.forEach((r,i)=>rows.insertAdjacentHTML('beforeend',`<div class="row" style="top:${150+i*258}px"><div class="nm"><div class="ic" style="background:${r.c}">${r.ic}</div>${r.name}${r.fr?`<div class="fr" style="color:${r.c};border:3px solid ${r.c}">${r.fr}</div>`:'<div class="fr" style="color:#7d7262;border:3px solid #7d7262">MOSTLY FINE</div>'}</div><div class="bar"><div class="bf"></div><div class="bl">${r.b} of ${r.n} comments say BIASED</div></div><div class="q">${r.q}<b>${r.m}</b></div></div>`));
+const rowEls=[...document.querySelectorAll('.row')];
+function talkAt(t){let on=LINES.some(L=>t>=L.t&&t<=L.t+L.dur);if(!on)return null;const f=Math.min(ENV.length-1,Math.floor(t*30));return cl(ENV[f]*1.2)}
+function blinkAt(t){const p=(t+0.7)%3.3;return p<0.14?Math.sin(p/0.14*Math.PI):0}
+function render(t){
+ let face='happy';
+ if(t<E[0]+0.2)face='smug';
+ if(t>=T[2]&&t<E[2]+0.4)face='shock';
+ if(t>=T[6]&&t<E[6])face='sad';
+ if(t>=T[7]-0.2&&t<E[7]+0.5)face='smug';
+ const tk=talkAt(t);
+ const o={talk:tk==null?(face==='shock'?null:0):tk,blink:blinkAt(t),hat:null,disguise:false,prop:null};
+ const host=document.getElementById('host');host.innerHTML=alienSVG(face,520,'chess',o);
+ const arm=host.querySelector('.zarm');let ar=0;
+ [[T[3]+0.3],[T[4]+0.3],[T[5]+0.3],[T[8]+0.3]].forEach(([a])=>{const p=seg(t,a,2.0);if(p>0&&p<1)ar=-80*Math.sin(Math.min(1,p*3)*Math.PI/2)*(p>0.85?(1-p)/0.15:1)});
+ if(arm)arm.setAttribute('transform',`rotate(${ar} 70 44)`);
+ const ant=host.querySelector('.zant');if(ant){const w=(face==='shock'||face==='smug'&&t>T[7]-0.2)?9*Math.sin(t*16):2*Math.sin(t*3);ant.setAttribute('transform',`rotate(${w} 0 -160)`)}
+ const hs=0.86,bob=6*Math.sin(t*2.2);host.style.left='540px';host.style.top=(1525-660*hs+bob)+'px';host.style.transform=`translateX(-50%) scale(${hs})`;
+ // camera: intro push, shake on BIASED, slow zoom on "Fascinating"
+ const intro=1.18-0.18*oe(seg(t,0,1.6));
+ const shake=(t>K.stamp&&t<K.stamp+0.45)?(1-(t-K.stamp)/0.45):0;
+ const fz=io(seg(t,K.fas,0.6))*(1-io(seg(t,E[7]+0.4,0.5)));
+ const cam=document.getElementById('cam');cam.style.transformOrigin='50% 75%';
+ cam.style.transform=`scale(${intro*(1+0.22*fz)}) translate(${Math.sin(t*95)*12*shake}px,${Math.cos(t*80)*9*shake}px)`;
+ document.getElementById('fl').style.opacity=0.3*shake;
+ // vs + stamp
+ const v=document.getElementById('vs'),vu=seg(t,K.vs,0.4),vo=seg(t,T[3]-0.4,0.3);v.style.opacity=vu*(1-vo);v.style.transform=`scale(${0.85+0.15*ob(vu)})`;
+ const hand=v.querySelector('.m');hand.style.transform=`scale(${0.5+0.5*ob(seg(t,K.vs+1.2,0.35))})`;hand.style.opacity=seg(t,K.vs+1.2,0.2);
+ const st=document.getElementById('stamp'),su=seg(t,K.stamp,0.22),so=seg(t,T[3]-0.4,0.3);st.style.opacity=su*(1-so);st.style.transform=`translateX(-50%) scale(${2.4-1.4*io(su)}) rotate(-6deg)`;
+ // rows
+ const ro=seg(t,K.ang-0.1,0.3);
+ rowEls.forEach((el,i)=>{const r=R[i],u=seg(t,r.t,0.4);el.style.opacity=u*(1-ro);el.style.transform=`translateX(${(i%2?1:-1)*700*(1-oe(u))}px)`;
+  const fill=r.b/r.n*io(seg(t,r.t+0.5,0.9));el.querySelector('.bf').style.width=(fill*100)+'%';
+  const act=t>=r.t&&t<(R[i+1]?R[i+1].t:K.ang);el.style.borderColor=act?'#c9a54c':'#c9a54c33';el.style.boxShadow=act?'0 0 40px #c9a54c44,0 24px 60px #000c':'0 24px 60px #000c'});
+ const an=document.getElementById('ang'),au=seg(t,K.ang,0.35),aO=seg(t,K.fas-0.1,0.3);an.style.opacity=au*(1-aO);an.style.transform=`translateX(-50%) scale(${0.6+0.4*ob(au)})`;
+ const en=document.getElementById('end'),eu=seg(t,K.end,0.4);en.style.opacity=eu;en.style.transform=`scale(${0.85+0.15*ob(eu)})`;
+ [...en.querySelectorAll('.ch div')].forEach((d,i)=>{const u=seg(t,K.end+0.5+i*0.35,0.3);d.style.opacity=u;d.style.transform=`translateX(${-120*(1-oe(u))}px)`});
+ let cap='';LINES.forEach(L=>{if(t>=L.t-0.05&&t<L.t+L.dur+0.3)cap=L.text});
+ document.getElementById('cap').innerHTML=cap.replace(/(strange|agree|biased|for Sindarov|for Gukesh|fine|right|angry|Fascinating|Tell me)/g,'<em>$1</em>');
+ drawGlobe(t);drawMist(t);for(let i=0;i<5;i++){document.getElementById('dl'+i).style.opacity=0.4+0.6*((Math.sin(t*(2+i)+i*1.7)+1)/2)}document.getElementById('grain').style.transform=`translate(${(Math.floor(t*24)*37)%50-25}px,${(Math.floor(t*24)*53)%50-25}px)`;
+ document.getElementById('src').textContent=t>=K.r0-0.3&&t<K.ang?'Source: YouTube comments on each channel\'s Game 11 video (Dec 7 2026) that mention bias':'Photos: Frans Peeters CC BY-SA 2.0 · ChessKelly CC BY 4.0 · Earth: NASA DSCOVR EPIC · Music: Kevin MacLeod "Hidden Agenda" CC BY 4.0';
+}
+</script></body></html>
