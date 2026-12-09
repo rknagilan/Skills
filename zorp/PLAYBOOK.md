@@ -135,3 +135,12 @@ If neither the MCP tools nor the key is available, tell the owner in Tamil and p
    - Confirm with `posts_get` and tell the owner.
 4. **On a change request,** edit, re-render, re-upload and ask again.
 5. **No reply** means nothing is posted.
+
+## Owner's standing preferences (added Dec 9, from the owner)
+
+- **Daily look:** a different outfit every day (see OUTFITS.md), PLUS a daily accessory: headphones (add an `o.prop:'headphones'`/headset to alien.js if missing) or another prop. Both shorts of the day share the same outfit and accessory.
+- **Coffee:** Zorp drinks coffee (the mug sip) in every video, as a visual beat in a pause between lines. Do NOT say "I need more coffee" in every video; vary the spoken line.
+- **Content must teach:** every short explains what happened, why, and what people can learn. No bare chart going up and down. Use a different visual format per video (scoreboard + event feed, cause cards, comparison, timeline); never reuse the same chart for everything.
+- **Ending:** never end with "Tell me, humans". End with a specific question + "Comment your take/pick/guess".
+- **Safe zone:** keep captions above the bottom ~350 px (YouTube Shorts UI covers it). No credits line on screen; credits go in the description.
+- **Upload the 1080x1920 HQ file** (x264 crf 19, about 40 MB), not the 720p phone copy. Upload limit is 1 GB total storage: delete only your own superseded drafts.
