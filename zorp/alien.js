@@ -10,6 +10,7 @@ var ZCOST = {
   tux:    { c0: '#2a2a2e', c1: '#151518', c2: '#050506', acc: '#b3263b', shirt: '#f2efe8', name: 'tux' },
   cowboy: { c0: '#8a5a32', c1: '#5e3b1f', c2: '#2e1c0e', acc: '#d9b26a', shirt: '#b8483a', name: 'cowboy' },
   chef:   { c0: '#f2efe8', c1: '#d6d1c4', c2: '#9c968a', acc: '#2a2a2e', shirt: '#f2efe8', name: 'chef' },
+  boxer:  { c0: '#c0303f', c1: '#8a1f2c', c2: '#3d0c13', acc: '#e0bd5a', shirt: '#f2efe8', name: 'boxer' },
   hawaii: { c0: '#d9743a', c1: '#b5552a', c2: '#6e2f14', acc: '#f2d36b', shirt: '#d9743a', name: 'hawaii' }
 };
 function alienSVG(face, size, cost, o) {
@@ -69,12 +70,14 @@ function alienSVG(face, size, cost, o) {
       : CT.name !== 'chess' ? '' : '<path d="M-26 16 Q0 40 26 16 Q0 24 -26 16Z" fill="' + CT.c2 + '"/>'
         + '<path d="M-60 60 H60 M-66 84 H66 M-70 108 H70" stroke="' + CT.c2 + '" stroke-width="5" opacity=".6"/>'
         + '<g transform="translate(-40 74)"><path d="M-8 18 H8 L6 4 Q12 -2 6 -8 L3 -6 L0 -12 L-3 -6 L-6 -8 Q-12 -2 -6 4Z" fill="' + CT.acc + '"/></g>')
+    + (CT.name === 'boxer' ? '<path d="M-30 14 L-6 66 L-34 56 L-44 28Z" fill="' + CT.c0 + '" stroke="' + CT.acc + '" stroke-width="3"/><path d="M30 14 L6 66 L34 56 L44 28Z" fill="' + CT.c0 + '" stroke="' + CT.acc + '" stroke-width="3"/><path d="M-60 92 H60" stroke="' + CT.acc + '" stroke-width="9"/><path d="M-72 118 H72" stroke="' + CT.acc + '" stroke-width="4" opacity=".8"/><rect x="-16" y="80" width="32" height="24" rx="5" fill="' + CT.acc + '" stroke="#7a5d18" stroke-width="2"/><text x="0" y="98" font-size="17" font-weight="900" text-anchor="middle" fill="#3d0c13" font-family="Arial">Z</text>' : '')
     // left arm
     + '<path d="M-70 44 Q-98 80 -88 116" stroke="' + CT.c1 + '" stroke-width="30" fill="none" stroke-linecap="round"/>'
     + '<path d="M-82 112 q-10 6 -6 16 M-86 114 q-14 2 -14 12 M-90 110 q-12 -4 -18 4" stroke="' + ZPAL.skin1 + '" stroke-width="7" fill="none" stroke-linecap="round"/>'
+    + (CT.name === 'boxer' ? '<g transform="translate(-92 122)"><ellipse cx="0" cy="0" rx="22" ry="20" fill="#d9253b" stroke="#6e0f1c" stroke-width="3"/><ellipse cx="-6" cy="-6" rx="8" ry="5" fill="#fff" opacity=".35"/><rect x="-14" y="14" width="28" height="10" rx="4" fill="#f2efe8"/></g>' : '')
     // right arm (point) pivot 70 44
     + '<g class="zarm"><path d="M70 44 Q90 78 82 112" stroke="' + CT.c1 + '" stroke-width="30" fill="none" stroke-linecap="round"/><path d="M66 50 Q80 74 76 98" stroke="rgba(159,214,224,.25)" stroke-width="5" fill="none" stroke-linecap="round"/>'
-    + '<path d="M80 110 q8 8 4 18 M84 112 q14 4 14 14 M86 108 q14 -2 20 6" stroke="' + ZPAL.skin1 + '" stroke-width="7" fill="none" stroke-linecap="round"/></g>'
+    + '<path d="M80 110 q8 8 4 18 M84 112 q14 4 14 14 M86 108 q14 -2 20 6" stroke="' + ZPAL.skin1 + '" stroke-width="7" fill="none" stroke-linecap="round"/>' + (CT.name === 'boxer' ? '<g transform="translate(92 122)"><ellipse cx="0" cy="0" rx="22" ry="20" fill="#d9253b" stroke="#6e0f1c" stroke-width="3"/><ellipse cx="-6" cy="-6" rx="8" ry="5" fill="#fff" opacity=".35"/><rect x="-14" y="14" width="28" height="10" rx="4" fill="#f2efe8"/></g>' : '') + '</g>'
     // neck
     + '<path d="M-14 4 Q0 26 14 4 L12 -12 L-12 -12Z" fill="' + ZPAL.skin1 + '"/><path d="M-14 4 Q0 26 14 4" stroke="rgba(0,0,0,.2)" stroke-width="3" fill="none"/>'
     // antenna

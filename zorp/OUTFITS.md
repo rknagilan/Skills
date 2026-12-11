@@ -12,6 +12,7 @@ Pick an outfit that fits the day's topic when possible (chess -> chess sweater, 
 - tux (tuxedo, red bow) — pair with hat:'top'
 - cowboy (vest, bandana) — pair with hat:'cowboy'
 - chef (chef jacket) — pair with hat:'chef'
+- boxer (red satin robe, gold trim, gloves) — pair with acc:headphones
 - hawaii (flower shirt) — pair with hat:'lei'
 
 When the 7 are used up inside a week, ADD a new outfit to `zorp/alien.js` (new ZCOST entry + its body
@@ -28,3 +29,4 @@ Commit new outfits back to the branch so the wardrobe grows.
 2026-12-09 | chess | headphones | Odds Race: AOC 2028 nominee 16%->1% ; Cause cards: Tesla-SpaceX merger collapse
 2026-12-10 | tux | hat:top | Odds Race (scoreboard): Mamdani TIME Person of the Year 17%->88%
 2026-12-11 | trader | headset | Odds Race (result): TIME Person of the Year - Mamdani 87% lost, Amodei 2% won
+2026-12-11 | trader | headset | Odds vs Bets: Fury 59.5% market vs 67% of bets on Joshua
