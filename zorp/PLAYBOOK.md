@@ -144,3 +144,11 @@ If neither the MCP tools nor the key is available, tell the owner in Tamil and p
 - **Ending:** never end with "Tell me, humans". End with a specific question + "Comment your take/pick/guess".
 - **Safe zone:** keep captions above the bottom ~350 px (YouTube Shorts UI covers it). No credits line on screen; credits go in the description.
 - **Upload the 1080x1920 HQ file** (x264 crf 19, about 40 MB), not the 720p phone copy. Upload limit is 1 GB total storage: delete only your own superseded drafts.
+
+## Topic direction update (Dec 11, from the owner) - READ FIRST
+
+- The owner said politics / finance / prediction-market-odds shorts (TIME Person of the Year, Fed, Bitcoin, elections, 2028 nominees) are NOT getting views. STOP making them.
+- Instead pick mass-appeal topics happening TODAY: big sports events and fights (live tonight / just finished), gaming (GTA 6 is the owner's best-performing topic on their other channels), celebrity and viral moments, weird facts people search for. Famous names + one sharp number + a question people can answer in the comments (pick a side).
+- Odds may still appear as a small stat, but the story is the event, not the market.
+- Voice: write like a YouTuber talking (short casual sentences, "Wild!", "get this"), never like reading a report. edge-tts rate +4%.
+- A topic whose result lands before posting time can go stale: prefer events that are still ahead at the posting time, and check the result before approval.
