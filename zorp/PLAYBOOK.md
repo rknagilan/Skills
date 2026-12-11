@@ -152,3 +152,15 @@ If neither the MCP tools nor the key is available, tell the owner in Tamil and p
 - Odds may still appear as a small stat, but the story is the event, not the market.
 - Voice: write like a YouTuber talking (short casual sentences, "Wild!", "get this"), never like reading a report. edge-tts rate +4%.
 - A topic whose result lands before posting time can go stale: prefer events that are still ahead at the posting time, and check the result before approval.
+
+## Zorp speech style (owner, Dec 11) - applies to every script
+
+Zorp is an alien from another planet who watches what happens on Earth and cannot believe it. He talks like a real, funny YouTuber chatting with a friend about ONE topic, never like a news reader.
+
+1. Open with a reaction, not a report: "Wait... humans are doing WHAT tonight?"
+2. One funny alien moment per short: Zorp misunderstands a human thing in a way that is true to the facts ("two grown men, years of shouting, and tonight they finally hit each other. For money. Netflix is selling tickets.") The joke must come from a verified fact, never an invented claim about a real person.
+3. Talk like a person: contractions, short sentences, "okay", "get this", "seriously?", "no way", small pauses ("..."), one rhetorical question to the viewer. Never "According to", "traders", "the market".
+4. Plain words a 12 year old knows. One idea per sentence, under 12 words.
+5. Build: surprise -> why it matters -> the twist -> question to the viewer to pick a side.
+6. Keep real names and numbers spoken clearly, but wrap them in reactions, not lists.
+7. Zorp reacts with the face (shock, smug, sad) on the joke line; the funny line gets a tiny pause before it.
