@@ -5,6 +5,9 @@ if os.path.exists(_CA):
     import certifi; certifi.where = lambda: _CA
     os.environ.setdefault('SSL_CERT_FILE', _CA); os.environ.setdefault('REQUESTS_CA_BUNDLE', _CA)
 import edge_tts
+# Voice (owner 2026-12-14): Gemini "Puck" via ../voice/gvo.py (needs GEMINI_API_KEY); edge-tts below is only the fallback.
+# Scripts start with a funny cold open, then the topic.
+VOICE, RATE = "en-US-AndrewMultilingualNeural", "+8%"
 # scene key -> spoken text (one call so prosody flows)
 SCENES = [
  ("hook",   "Wait. GTA 6 is running on PC... at 50 FPS?!"),
@@ -16,15 +19,34 @@ SCENES = [
  ("real",   "The real PC version? Take-Two hinted it's coming. Just no date."),
  ("follow", "Follow, and I'll tell you the day it's real."),
 ]
+async def synth(text):
+    c = edge_tts.Communicate(text, VOICE, rate=RATE, boundary="WordBoundary")
+    words, audio = [], bytearray()
+    async for ch in c.stream():
+        if ch["type"] == "audio": audio += ch["data"]
+        elif ch["type"] == "WordBoundary":
+            words.append({"w": ch["text"], "t": ch["offset"]/1e7, "d": ch["duration"]/1e7})
+    return audio, words
 async def main():
     text = " ".join(t for _, t in SCENES)
-    c = edge_tts.Communicate(text, "en-US-AndrewNeural", rate="+15%", boundary="WordBoundary")
-    words = []
-    with open("vo.mp3", "wb") as f:
-        async for ch in c.stream():
-            if ch["type"] == "audio": f.write(ch["data"])
-            elif ch["type"] == "WordBoundary":
-                words.append({"w": ch["text"], "t": ch["offset"]/1e7, "d": ch["duration"]/1e7})
+    words = None
+    try:   # owner's pick (2026-12-14): Gemini "Puck" swag voice, one call per short
+        import sys, pathlib, subprocess
+        here = pathlib.Path(__file__).resolve()
+        sys.path += [str(p / 'voice') for p in here.parents]
+        from gvo import speak
+        words = speak(text, 'scribble', 'vo.wav')
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'vo.wav', '-b:a', '192k', 'vo.mp3'], check=True)
+        print('voice: gemini Puck')
+    except Exception as e:
+        print('GEMINI VOICE FAILED -> edge-tts fallback:', type(e).__name__, str(e)[:120])
+    if words is None:
+        for k in range(6):  # the service sometimes returns no audio: retry
+            try:
+                audio, words = await synth(text); break
+            except Exception as e:
+                print("retry", k, type(e).__name__); await asyncio.sleep(3 + 3 * k)
+        open("vo.mp3", "wb").write(audio)
     # assign words to scenes by counting tokens
     out, i = [], 0
     for key, t in SCENES:

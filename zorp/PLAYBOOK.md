@@ -16,7 +16,7 @@
    - Never post to Scribble Ledger (`197079178682564608`).
    - Never post to any Instagram account.
    - If the Zorp account is not in the list, tell the owner in Tamil that the channel must be connected to WoopSocial first, and post nothing.
-3. **Voice.** Use edge-tts `en-US-GuyNeural`, rate `-8%`, pitch `+18Hz`, with the chorus and highpass chain already in `tts.py`. Never use ElevenLabs or any paid TTS.
+3. **Voice.** See "Voice + speech style (2026-12-14)" at the end: American swag voice with a light alien effect, set in `VOICE` in the template `tts.py`. Never use ElevenLabs or any paid TTS.
 4. **Say people's names in the voice.** Say "Gukesh" and "Sindarov", never "this human" or "player one".
 5. **Sound must be professional and subtle. Never meme sounds.**
    - Not allowed: vine boom, bruh, airhorn, "emotional damage", trombone and similar.
@@ -38,10 +38,8 @@
 
 Zorp is an alien studying humans. The formats, which you can mix across the week:
 
-- **Odds Race:** a live prediction-market story told through one chart.
-  - Data: Polymarket gamma API `https://gamma-api.polymarket.com/events?closed=false&order=volume24hr&ascending=false&limit=30`.
-  - Prices history: `https://clob.polymarket.com/prices-history?market=<tokenId>&interval=1w&fidelity=60`.
-  - Reference: `template/odds/`.
+- **NO betting / odds content (owner, 2026-12-14).** No Polymarket, no betting odds, no "percent chance", no prediction markets, not even as a small stat. `template/odds/` is kept only as a visual layout reference.
+- **Fact Drop:** one surprising, verified fact tied to something people are searching for TODAY (a fight, a game launch, a celebrity moment, a record, space, animals, food, money facts that are not betting).
 - **Internet Split:** a hot debate where the internet disagrees.
   - Compare the comment sections or communities that disagree, counted from real public comments.
   - Reference: `template/split/`.
@@ -60,7 +58,7 @@ Choose topics with real search demand today: trending news, sports, finals, elec
   - Glass cards, a desk reading "ZORP FROM ORBIT" and real photos.
 - **Zorp:** big on screen. He talks with `env` lip sync, blinks and reacts with the faces happy, smug, shock, sad and talk. Props like the mug are optional.
 - **Retention:**
-  - The hook is in the first 0.5 s: "Earthlings! …" or "Humans… I found something strange."
+  - The first 0.5 s is the funny cold-open line with a visual (see "Voice + speech style (2026-12-14)"), then the topic hook within 4 s.
   - Say it = show it. Every key number or name pops on screen.
   - Build to a peak reveal beat (a stamp, a chart crash, a "BIASED!" stamp).
   - End with a question to the comments: "Tell me, humans."
@@ -149,7 +147,7 @@ If neither the MCP tools nor the key is available, tell the owner in Tamil and p
 
 - The owner said politics / finance / prediction-market-odds shorts (TIME Person of the Year, Fed, Bitcoin, elections, 2028 nominees) are NOT getting views. STOP making them.
 - Instead pick mass-appeal topics happening TODAY: big sports events and fights (live tonight / just finished), gaming (GTA 6 is the owner's best-performing topic on their other channels), celebrity and viral moments, weird facts people search for. Famous names + one sharp number + a question people can answer in the comments (pick a side).
-- Odds may still appear as a small stat, but the story is the event, not the market.
+- No odds at all (rule above).
 - Voice: write like a YouTuber talking (short casual sentences, "Wild!", "get this"), never like reading a report. edge-tts rate +4%.
 - A topic whose result lands before posting time can go stale: prefer events that are still ahead at the posting time, and check the result before approval.
 
@@ -157,10 +155,30 @@ If neither the MCP tools nor the key is available, tell the owner in Tamil and p
 
 Zorp is an alien from another planet who watches what happens on Earth and cannot believe it. He talks like a real, funny YouTuber chatting with a friend about ONE topic, never like a news reader.
 
-1. Open with a reaction, not a report: "Wait... humans are doing WHAT tonight?"
+1. Open with a funny cold open about Zorp himself, then the topic (see the 2026-12-14 section).
 2. One funny alien moment per short: Zorp misunderstands a human thing in a way that is true to the facts ("two grown men, years of shouting, and tonight they finally hit each other. For money. Netflix is selling tickets.") The joke must come from a verified fact, never an invented claim about a real person.
 3. Talk like a person: contractions, short sentences, "okay", "get this", "seriously?", "no way", small pauses ("..."), one rhetorical question to the viewer. Never "According to", "traders", "the market".
 4. Plain words a 12 year old knows. One idea per sentence, under 12 words.
 5. Build: surprise -> why it matters -> the twist -> question to the viewer to pick a side.
 6. Keep real names and numbers spoken clearly, but wrap them in reactions, not lists.
 7. Zorp reacts with the face (shock, smug, sad) on the joke line; the funny line gets a tiny pause before it.
+
+## Topic finding (owner, 2026-12-14) - analyse before you pick
+
+Pick topics that get views FAST. Do this research every run and write a 5-line summary in your notes:
+1. **What is trending today:** Google Trends daily RSS `https://trends.google.com/trending/rss?geo=US` (also `geo=IN`, `geo=GB`), plus big sports/fight/gaming/celebrity/space news from the last 24 h.
+2. **What is getting views on Shorts right now:** for each of your 3-5 candidate topics run `yt-dlp "ytsearchdate15:<topic> shorts" --flat-playlist -j` (or `ytsearch15:`) and look at `view_count` and upload date. A topic where several shorts from the last 48 h already have 50k+ views has proven demand. Prefer the angle that is NOT yet covered by the top ones.
+3. **Our own channel:** WoopSocial analytics for the Zorp account: repeat the hook/topic types that got the most views; drop the types that flopped.
+4. Study the top 2-3 shorts on the chosen topic (titles, first line, length) and take the CONTENT facts from real sources (not from those videos). Make our version different and better: a funny alien angle + one clear surprising fact + a question.
+5. Never: betting/odds, politics, finance markets, slow scenic topics.
+
+## Voice + speech style (owner, 2026-12-14) - overrides the older speech notes above
+
+- The voice is a cool **American guy with swag** (like a real YouTuber), plus a LIGHT alien effect so he still sounds like Zorp. Not robotic, not a news reader.
+- Engine (owner picked 2026-12-14): **Gemini TTS voice "Fenrir"** via `voice/gvo.py` preset `zorp` (pitch +4%, chorus, short echo), called by the template `tts.py` as ONE call for the whole script (free tier = 10 calls/day per model). Needs `$GEMINI_API_KEY` (never print it). If tts.py prints `GEMINI VOICE FAILED`, it fell back to edge-tts: tell the owner in Tamil.
+- **Do NOT open with "Earthlings!" or "Humans..."** Open like a YouTuber: a funny 1-2 line cold open about Zorp himself (2-4 s), THEN the topic. Examples:
+  - "Okay so... I tried your human coffee today. Three cups. I can now hear colors. Anyway..."
+  - "Bro, my spaceship's Wi-Fi died for one hour, and you guys did THIS?"
+  - "I came to Earth for a vacation. Big mistake. Look what happened tonight."
+  Vary the opener every video; keep the coffee sip as a visual, not always a spoken line.
+- Then: short sentences, contractions, "no way", "get this", "real talk", names and numbers said clearly, one funny alien misunderstanding that is true to the facts, build to the twist, end with a specific question + "comment your pick".
